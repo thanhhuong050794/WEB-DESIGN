@@ -1,0 +1,639 @@
+<!--CÂU 1-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Care Service</title>
+    <style>
+        body {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div>
+            <ul style="list-style: none; display: flex; justify-content: center; gap:10px; background-color: aliceblue; margin: 0;">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Service</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+        <div style="display: flex; gap: 20px; background-color: aliceblue;">
+            <div style="display: flex; align-items: center; margin-left: 10px;">
+                <img height="50px" style="border-radius: 10px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdlYY_d6Am6LqP_Wxv5KBFMG6FojIF68ufUA&s" alt="photo">
+            </div>
+            <div>
+                <h1>Pet Care Service</h1>
+            </div>
+        </div>
+    </header>
+    <section>
+        <h1>Giới thiêu chung</h1>
+        <h2>Cắt tỉa lông thú cưng</h2>
+        <img height="150px" src="https://file.hstatic.net/200000263355/article/dich-vu-grooming-1_6b9b98f8b5d7493e84b428e9a0b8ac95.png" alt="Photo">
+        <p>Thú cưng của bạn sẽ được chuyên gia tạo kiểu lông</p>
+        <strong>Giá: 150.000đ</strong>
+    </section>
+</body>
+
+</html>
+
+<!--CÂU 2-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .item {
+            width: 100%;
+            height: 100px;
+            background-color: #ffd100;
+            margin-bottom: 10px;
+        }
+        
+        .banner {
+            height: 200px;
+            width: 100%;
+            background-color: #78be20;
+            border: 2px solid;
+            border-color: #614d00;
+            transition: 0.3s ease;
+        }
+        
+        .banner:hover {
+            background-color: rgb(208, 208, 88);
+            border-color: red;
+        }
+    </style>
+
+    <body>
+        <div class="item"></div>
+        <div class="item"></div>
+        <div class="item"></div>
+        <div class="item"></div>
+        <div class="banner"></div>
+    </body>
+
+</html>
+
+<!-- CÂU 3-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="list-services"> </div>
+    <script>
+        window.onload = function() {
+            var services = [{
+                name: "Cắt tỉa lông chó",
+                image: "https://file.hstatic.net/200000263355/article/dich-vu-grooming-1_6b9b98f8b5d7493e84b428e9a0b8ac95.png",
+                title: "Chó của bạn sẽ được chuyên gia tạo kiểu lông ",
+                price: "150.000"
+            }, {
+                name: "Cắt tỉa lông mèo",
+                image: "https://thuymydinh.vn/wp-content/uploads/2024/06/349892285_943915913477423_6666439033845908498_n.jpg",
+                title: "Mèo của bạn sẽ được chuyên gia tạo kiểu lông ",
+                price: "200.000"
+            }, {
+                name: "Cắt tỉa lông chim",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaSJeQ2XnIpNI8kPoe8rQqefOfaOBDdqzzxg&s",
+                title: "Chim của bạn sẽ được chuyên gia tạo kiểu lông",
+                price: "100.000"
+            }, {
+                name: "Cắt tỉa lông chuột",
+                image: "https://lolipet.net/wp-content/uploads/2019/01/GP-t%E1%BA%AFm.jpg",
+                title: "Chuột của bạn sẽ được chuyên gia tạo kiểu lông",
+                price: "80.000"
+            }, ]
+            const list = document.querySelector('.list-services')
+            var i = 0
+            var html = ""
+            while (i < services.length) {
+                html += `<div> 
+                <h2> ${services[i].name}</h2>
+                <img height="150px" src="${services[i].image}"alt="photo">
+                <p>${services[i].title}</p>
+                <strong>${services[i].price}</strong>
+            </div>
+            `
+                i++
+            }
+            list.innerHTML = html
+        }
+    </script>
+</body>
+
+</html>
+
+<!-- CÂU 4-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+        }
+        
+        .err-require,
+        .err-name,
+        .err-phone,
+        .err-pet,
+        .err-email {
+            color: red;
+            display: none;
+            margin: 0;
+        }
+        
+        .form-container {
+            background-color: aliceblue;
+            padding: 20px;
+            width: 450px;
+            text-align: center;
+            border-radius: 10px;
+        }
+        
+        .success {
+            color: green;
+            display: none;
+        }
+        /* Điện thoại */
+        
+        @media(max-width:414px) {
+            .form-container {
+                margin: 10px;
+                width: 90%;
+            }
+        }
+        /* Máy tính bảng */
+        
+        @media(min-width:415px) and (max-width:1023px) {
+            .form-container {
+                margin: 10px;
+                padding: 25px;
+                width: 70%;
+            }
+        }
+        /* Máy tính */
+        
+        @media(min-width:1440px) {
+            .form-container {
+                margin: 10px;
+                width: 450px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div style="display: flex; justify-content: center;align-items: center; height: 100vh;">
+        <form class="form-container" action="">
+            <div>
+                <h1>Đăng ký dịch vụ</h1>
+            </div>
+            <hr>
+            <div>
+                <label style="display: block;text-align: left;" for="name">Họ tên</label>
+                <input style="width: 100%; box-sizing: border-box;padding: 10px; margin-bottom: 10px;" id="name" type="text" placeholder="Nhập họ và tên..">
+                <p class="err-name">Vui lòng nhập tên </p>
+            </div>
+            <div>
+                <label style="display: block;text-align: left;" for="email">Email</label>
+                <input style="width: 100%; box-sizing: border-box;padding: 10px; margin-bottom: 10px;" type="text" name="" id="email" placeholder="Nhập email..">
+                <p class="err-email">Email không hợp lệ </p>
+            </div>
+            <div>
+                <label style="display: block;text-align: left;" for="phone">Số điện thoại</label>
+                <input id="phone" style="width: 100%; box-sizing: border-box;padding: 10px; margin-bottom: 10px;" type="number" placeholder="Nhập số điện thoại..">
+                <p class="err-phone">Số điện thoại không hợp lệ </p>
+            </div>
+            <div>
+                <label style="display: block;text-align: left;" for="type-pet">Chọn loại thứ cưng</label>
+                <select style="width: 100%; box-sizing: border-box;padding: 10px; margin-bottom: 10px;" name="" id="type-pet">
+                    <option value="">Chó</option>
+                    <option value="">Mèo</option>
+                    <option value="">Chim</option>
+                    <option value="">Chuột</option>
+                </select>
+                <p class="err-pet">Vui lòng chọn loại thú cưng</p>
+            </div>
+            <div>
+                <label style="display: block;text-align: left;" for="require">Mô tả</label>
+                <textarea style="width: 100%; box-sizing: border-box;padding: 10px; margin-bottom: 20px;" name="" id="require" placeholder="Mô tả chi tiết yêu cầu.."></textarea>
+                <p class="err-require">Vui lòng nhập mô tả </p>
+            </div>
+            <!--Nhap phan date
+            <div style="text-align: left; margin-bottom: 25px;">
+                        <label style="display: block;" for="date">Time</label>
+                        <input style="width: 100%; padding: 10px; box-sizing: border-box;" type="date" id="date">
+                        <div class="err-date">
+                            VUi lòng nhập thời gian
+                        </div>
+                    </div> -->
+            <div class="success" style="display: none; color: green">
+                <h1>Đăng ký thành công!</h1>
+            </div>
+            <button style="margin-top: 10px; padding: 10px; background-color: rgb(224, 173, 97); border: none; border-radius: 5px;transition: 0,3s ease;">Đăng
+                ký</button>
+        </form>
+    </div>
+    <script>
+        const form = document.querySelector('.form-container')
+        console.log(form)
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault()
+            const name = document.getElementById('name').value.trim()
+            const email = document.getElementById('email').value.trim()
+            const phone = document.getElementById('phone').value.trim()
+            const pet = document.getElementById('type-pet').value
+            const require = document.getElementById('require').value.trim()
+
+            var isValidate = true
+
+            console.log(name)
+            if (name == "") {
+                document.querySelector('.err-name').style.display = "block"
+                isValidate = false
+            } else {
+                document.querySelector('.err-name').style.display = "none"
+            }
+            console.log(require)
+            if (require == "") {
+                document.querySelector('.err-require').style.display = "block"
+                isValidate = false
+            } else {
+                document.querySelector('.err-require').style.display = "none"
+            }
+            console.log(email)
+            const validateEmail = /^[a-zA-Z0-9]+@[a-zA-Z0-9]+.[a-z]{2,}$/
+            if (!validateEmail.test(email)) {
+                document.querySelector('.err-email').style.display = "block"
+                isValidate = false
+            } else {
+                document.querySelector('.err-email').style.display = "none"
+            }
+
+            console.log(phone)
+            const validatePhone = /^[0-9]{10,}$/
+            if (!validatePhone.test(phone)) {
+                document.querySelector('.err-phone').style.display = "block"
+                isValidate = false
+            } else {
+                document.querySelector('.err-phone').style.display = "none"
+            }
+
+            if (isValidate == true) {
+                document.querySelector('.success').style.display = "block"
+            } else {
+                document.querySelector('.success').style.display = "none"
+
+            }
+        })
+    </script>
+</body>
+
+</html>
+
+<!-- CÂU 5-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="">
+    <style>
+        body {
+            margin: 0;
+        }
+        
+        .err-require,
+        .err-name,
+        .err-phone,
+        .err-pet,
+        .err-email {
+            color: red;
+            display: none;
+            margin: 0;
+        }
+        
+        .form-container {
+            background-color: aliceblue;
+            padding: 20px;
+            width: 450px;
+            text-align: center;
+            border-radius: 10px;
+        }
+        
+        .success {
+            color: green;
+            display: none;
+        }
+        
+        .banner {
+            height: 200px;
+            width: 100%;
+            background-color: #78be20;
+            border: 2px solid;
+            border-color: #614d00;
+            transition: 0.3s ease;
+        }
+        
+        .banner:hover {
+            background-color: rgb(208, 208, 88);
+            border-color: red;
+            font-style: italic;
+        }
+        
+        .list1,
+        .list2 {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        footer {
+            background-color: aliceblue;
+            padding: 20px;
+            text-align: center;
+        }
+        /* Điện thoại */
+        
+        @media(max-width:414px) {
+            .form-container {
+                margin: 10px;
+                width: 90%;
+            }
+        }
+        /* Máy tính bảng */
+        
+        @media(min-width:415px) and (max-width:1023px) {
+            .form-container {
+                margin: 10px;
+                padding: 25px;
+                width: 70%;
+            }
+        }
+        /* Máy tính */
+        
+        @media(min-width:1440px) {
+            .form-container {
+                margin: 10px;
+                width: 450px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <!-- Nhap phan navigation
+          <li><a href="#">Home</a></li>
+                <li><a href="cau1.html">Home</a></li>
+                <li><a href="cau2.html">Service</a></li>
+                <li><a href="cau3.html">Contact</a></li>
+                <li><a href="cau4.html">About</a></li>
+                -->
+        <div>
+            <ul style="align-items: center; list-style: none; display: flex; justify-content: center; gap: 10px; background-color: aliceblue; margin: 0;">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Service</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </div>
+        <div style="padding: 10px; display: flex; gap: 20px; background-color: aliceblue;">
+            <div style="display: flex; align-items: center; margin-left: 10px;">
+                <img height="50px" style="border-radius: 10px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdlYY_d6Am6LqP_Wxv5KBFMG6FojIF68ufUA&s" alt="photo">
+            </div>
+            <div>
+                <h1 style="margin: 0;">Pet Care Service</h1>
+                <strong style="margin-bottom:10px ;">Chăm sóc thú của bạn như vua chúa </strong>
+            </div>
+
+        </div>
+    </header>
+    <!--Nhap phan logo
+     <header style="display: flex; justify-content: space-between;">
+        <div>
+
+            <h1>
+                English Learning
+            </h1>
+            <strong>English for IT NEUER</strong>
+        </div>
+        <div style="display: flex; align-items: center; margin-right: 10px;">
+            <img height="75px" src="./FIT.png" alt="FIT">
+        </div>
+    </header>
+    -->
+
+    <div class="banner">
+        <h1>Quảng Cáo</h1>
+    </div>
+    <section>
+        <div class="list1"></div>
+        <div class="list2"></div>
+    </section>
+    <section>
+        <div style="display: flex; justify-content: center;align-items: center; height: 100vh;">
+            <form class="form-container" action="">
+                <div>
+                    <h1>Đăng ký dịch vụ</h1>
+                </div>
+                <hr>
+                <div>
+                    <label style="display: block;text-align: left;" for="name">Họ tên</label>
+                    <input style="width: 100%; box-sizing: border-box;padding: 10px; margin-bottom: 10px;" id="name" type="text" placeholder="Nhập họ và tên..">
+                    <p class="err-name">Vui lòng nhập tên </p>
+                </div>
+                <div>
+                    <label style="display: block;text-align: left;" for="email">Email</label>
+                    <input style="width: 100%; box-sizing: border-box;padding: 10px; margin-bottom: 10px;" type="text" name="" id="email" placeholder="Nhập email..">
+                    <p class="err-email">Email không hợp lệ </p>
+                </div>
+                <div>
+                    <label style="display: block;text-align: left;" for="phone">Số điện thoại</label>
+                    <input id="phone" style="width: 100%; box-sizing: border-box;padding: 10px; margin-bottom: 10px;" type="text" placeholder="Nhập số điện thoại..">
+                    <p class="err-phone">Số điện thoại không hợp lệ </p>
+                </div>
+                <div>
+                    <label style="display: block;text-align: left;" for="type-pet">Loại thứ cưng</label>
+                    <select style="width: 100%; box-sizing: border-box;padding: 10px; margin-bottom: 10px;" name="" id="type-pet">
+                        <option value="">Chó</option>
+                        <option value="">Mèo</option>
+                        <option value="">Chim</option>
+                        <option value="">Chuột</option>
+                    </select>
+                    <p class="err-pet">Vui lòng chọn loại thú cưng</p>
+                </div>
+                <div>
+                    <label style="display: block;text-align: left;" for="require">Mô tả</label>
+                    <textarea style="width: 100%; box-sizing: border-box;padding: 10px; margin-bottom: 20px;" name="" id="require" placeholder="Mô tả chi tiết yêu cầu.."></textarea>
+                    <p class="err-require">Vui lòng nhập mô tả </p>
+                </div>
+                <!--Nhap phan date
+            <div style="text-align: left; margin-bottom: 25px;">
+                        <label style="display: block;" for="date">Time</label>
+                        <input style="width: 100%; padding: 10px; box-sizing: border-box;" type="date" id="date">
+                        <div class="err-date">
+                            VUi lòng nhập thời gian
+                        </div>
+                    </div> -->
+                <div class="success" style="display: none; color: green">
+                    <h1>Đăng ký thành công!</h1>
+                </div>
+                <button style="margin-top: 10px; padding: 10px; background-color: rgb(224, 173, 97); border: none; border-radius: 5px;transition: 0,3s ease;">Đăng
+                    ký</button>
+            </form>
+        </div>
+    </section>
+    <footer>
+        <h2>Lương Thị Thanh Hương</h2>
+        <strong>112443944 - Công nghệ thông tin 66A</strong>
+    </footer>
+
+
+    <script>
+        window.onload = function() {
+            var services = [{
+                name: "Cắt tỉa lông chó",
+                image: "https://file.hstatic.net/200000263355/article/dich-vu-grooming-1_6b9b98f8b5d7493e84b428e9a0b8ac95.png",
+                title: "Chó của bạn sẽ được chuyên gia tạo kiểu lông ",
+                price: "150.000"
+            }, {
+                name: "Cắt tỉa lông mèo",
+                image: "https://thuymydinh.vn/wp-content/uploads/2024/06/349892285_943915913477423_6666439033845908498_n.jpg",
+                title: "Mèo của bạn sẽ được chuyên gia tạo kiểu lông ",
+                price: "200.000"
+            }, {
+                name: "Cắt tỉa lông chim",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaSJeQ2XnIpNI8kPoe8rQqefOfaOBDdqzzxg&s",
+                title: "Chim của bạn sẽ được chuyên gia tạo kiểu lông ",
+                price: "100.000"
+            }, {
+                name: "Cắt tỉa lông chuột",
+                image: "https://lolipet.net/wp-content/uploads/2019/01/GP-t%E1%BA%AFm.jpg",
+                title: "Chuột của bạn sẽ được chuyên gia tạo kiểu lông ",
+                price: "80.000"
+            }, ]
+
+            const list1 = document.querySelector('.list1')
+            const list2 = document.querySelector('.list2')
+            var i = 0
+            var html1 = ""
+            var html2 = ""
+            while (i < services.length) {
+                if (i < 2) {
+                    html1 += `<div>
+                        <h2> ${services[i].name} </h2>
+                        <img height="100px"
+                    src="${services[i].image}"
+                    alt="photo">
+                        <p>${services[i].title}</p>
+                        <strong>${services[i].price}</strong>
+                        </div>
+                        
+                        `
+                    i++
+                } else {
+                    html2 += `<div>
+                        <h2> ${services[i].name} </h2>
+                        <img height="100px"
+                    src="${services[i].image}"
+                    alt="photo">
+                        <p>${services[i].title}</p>
+                        <strong>${services[i].price}</strong>
+                        </div>
+                        
+                        `
+                    i++
+                }
+            }
+            list1.innerHTML = html1
+            list2.innerHTML = html2
+        }
+
+        //form
+
+        const form = document.querySelector('.form-container')
+        console.log(form)
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault()
+
+            const name = document.getElementById('name').value.trim()
+            const email = document.getElementById('email').value.trim()
+            const phone = document.getElementById('phone').value.trim()
+            const pet = document.getElementById('type-pet').value
+            const require = document.getElementById('require').value.trim()
+
+            var isValidate = true
+
+
+            console.log(name)
+            if (name == "") {
+                document.querySelector('.err-name').style.display = "block"
+                isValidate = false
+            } else {
+                document.querySelector('.err-name').style.display = "none"
+            }
+
+            console.log(require)
+            if (require == "") {
+                document.querySelector('.err-require').style.display = "block"
+                isValidate = false
+            } else {
+                document.querySelector('.err-require').style.display = "none"
+            }
+
+            console.log(email)
+            const validateEmail = /^[a-zA-Z0-9]+@[a-zA-Z0-9]+.[a-z]{2,}$/
+            if (!validateEmail.test(email)) {
+                document.querySelector('.err-email').style.display = "block"
+                isValidate = false
+            } else {
+                document.querySelector('.err-email').style.display = "none"
+            }
+            console.log(phone)
+            const validatePhone = /^[0-9]{10,}$/
+            if (!validatePhone.test(phone)) {
+                document.querySelector('.err-phone').style.display = "block"
+                isValidate = false
+            } else {
+                document.querySelector('.err-phone').style.display = "none"
+            }
+
+
+            if (isValidate == true) {
+                document.querySelector('.success').style.display = "block"
+            } else {
+                document.querySelector('.success').style.display = "none"
+
+            }
+
+
+        })
+    </script>
+</body>
+
+</html>

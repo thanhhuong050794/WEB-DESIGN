@@ -1,0 +1,434 @@
+<!--Câu 4 HA-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .err-name,
+        .err-email,
+        .err-phone,
+        .err-course,
+        .err-date {
+            color: red;
+            display: none;
+        }
+        
+        @media (max-width: 414px) {
+            .form-container {
+                margin: 10px;
+                padding: 15px;
+            }
+            .form-container h1 {
+                font-size: 1.5em;
+            }
+        }
+        
+        @media(min-width: 414px) and (max-width:1024px) {
+            .form-container {
+                margin: 10px;
+                padding: 15px;
+                max-width: 500px;
+            }
+            .form-container h1 {
+                font-size: 2em;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .form-container {
+                margin: 10px;
+                padding: 35px;
+                max-width: 450px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div style="display: flex; justify-content: center; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);;">
+        <div class="form-container" style="width: 100%; text-align: center; background-color: rgb(225, 223, 221); border-radius: 10px;padding: 10px;">
+            <div>
+                <h1>Register Form</h1>
+            </div>
+            <hr>
+            <div style="display: flex; flex-direction: column;">
+                <form action="" id="form">
+
+                    <div style="text-align: left; width: 100%; margin-bottom: 10px;">
+                        <label style="display: block;" for="name">Full Name</label>
+                        <input style="width: 100%; padding: 10px; box-sizing: border-box;" type="text" name="" id="name">
+                        <div class="err-name">
+                            Nhập đầy đủ tên
+                        </div>
+                    </div>
+                    <div style="text-align: left; margin-bottom: 10px;">
+                        <label style="display: block;" for="email">Email</label>
+                        <input style="width: 100%; padding: 10px; box-sizing: border-box;" type="text" id="email">
+                        <div class="err-email">
+                            Nhập đúng email
+                        </div>
+                    </div>
+                    <div style="text-align: left; margin-bottom: 10px;">
+                        <label style="display: block;" for="phone">Phone Number</label>
+                        <input style="width: 100%; padding: 10px; box-sizing: border-box;" type="number" id="phone">
+                        <div class="err-phone">
+                            Nhập đầy đủ số điện thoại
+                        </div>
+                    </div>
+                    <div style="text-align: left; margin-bottom: 10px;">
+                        <label style="display: block;" for="">Course</label>
+                        <select style="width: 100%; padding: 10px; box-sizing: border-box;" name="" id="course">
+                            <option value="">English Fundamental</option>
+                            <option value="">English ++</option>
+                            <option value="">IELTS 5.5</option>
+                            <option value="">IELTS 6.5</option>
+                        </select>
+                        <div class="err-course">
+                            Chọn đúng khóa học
+                        </div>
+                    </div>
+                    <div style="text-align: left; margin-bottom: 25px;">
+                        <label style="display: block;" for="date">Time</label>
+                        <input style="width: 100%; padding: 10px; box-sizing: border-box;" type="date" id="date">
+                        <div class="err-date">
+                            VUi lòng nhập thời gian
+                        </div>
+                    </div>
+                    <button type="submit" style="padding: 10px;">Register</button>
+                </form>
+                <div class="successful" style="display: none; color: green;">
+                    Register Successful!
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script>
+        const form = document.getElementById('form')
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault()
+
+            const name = document.getElementById('name').value.trim()
+            const email = document.getElementById('email').value.trim()
+            const phone = document.getElementById('phone').value.trim()
+            const course = document.getElementById('course').value
+            const date = document.getElementById('date').value
+
+            let isValisate = true
+
+            if (name == "") {
+                // console.log(name)
+                document.querySelector('.err-name').style.display = "block"
+                isValisate = false
+            } else {
+                document.querySelector('.err-name').style.display = "none"
+            }
+
+            console.log(phone)
+            if (phone.length < 10) {
+                document.querySelector('.err-phone').style.display = "block"
+                isValisate = false
+            } else {
+                document.querySelector('.err-phone').style.display = "none"
+            }
+
+            const validateEmail = /^[a-zA-Z0-9]+@[a-zA-Z0-9]+.[a-z]{2,}$/
+            if (!validateEmail.test(email)) {
+                document.querySelector('.err-email').style.display = "block"
+                isValisate = false
+
+            } else {
+                document.querySelector('.err-email').style.display = "none"
+            }
+            console.log(date)
+            if (date == "") {
+                document.querySelector('.err-date').style.display = "block"
+                isValisate = false
+            } else {
+                document.querySelector('.err-date').style.display = "none"
+            }
+
+
+            if (isValisate == true) {
+                document.querySelector('.successful').style.display = "block    "
+            }
+        })
+    </script>
+</body>
+
+</html>
+
+<!--Câu 5 HA-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .item {
+            transition: 0.3s ease;
+            background-color: brown;
+            width: 100%;
+            height: 50px;
+            margin-bottom: 10px;
+        }
+        
+        .advert:hover {
+            background-color: rgb(227, 195, 65);
+            font-style: italic;
+            border-color: aqua;
+        }
+        
+        .advert {
+            height: 200px;
+            width: 100%;
+            background-color: aliceblue;
+            border: 2px solid red;
+            transition: 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .list-course {
+            display: flex;
+            justify-content: center;
+            justify-content: space-around;
+        }
+        
+        .err-name,
+        .err-email,
+        .err-phone,
+        .err-course,
+        .err-date {
+            color: red;
+            display: none;
+        }
+        
+        @media (max-width: 414px) {
+            .form-container {
+                margin: 10px;
+                padding: 15px;
+            }
+            .list-course {
+                flex-direction: column;
+            }
+            .form-container h1 {
+                font-size: 1.5em;
+            }
+        }
+        
+        @media(min-width: 414px) and (max-width:1024px) {
+            .form-container {
+                margin: 10px;
+                padding: 15px;
+                max-width: 500px;
+            }
+            .form-container h1 {
+                font-size: 2em;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .form-container {
+                margin: 10px;
+                padding: 35px;
+                max-width: 450px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header style="display: flex; justify-content: space-between;">
+        <div>
+
+            <h1>
+                English Learning
+            </h1>
+            <strong>English for IT NEUER</strong>
+        </div>
+        <div style="display: flex; align-items: center; margin-right: 10px;">
+            <img height="75px" src="./FIT.png" alt="FIT">
+        </div>
+    </header>
+    <div style="display: flex; justify-content: center;">
+        <div style="display: flex; gap: 15px;">
+            <h4> <a href="#">Home</a></h4>
+            <h4> <a href="#">Course</a> </h4>
+            <h4> <a href="#">About</a></h4>
+            <h4> <a href="#">Contact</a></h4>
+        </div>
+    </div>
+    <section>
+        <div class="list-course">
+
+        </div>
+        <div class="advert">
+            <h1>
+                Quảng cáo khóa học
+            </h1>
+        </div>
+    </section>
+    <section style="margin-top: 20px;">
+        <div style="display: flex; justify-content: center; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);;">
+            <div class="form-container" style="width: 100%; text-align: center; background-color: rgb(225, 223, 221); border-radius: 10px;padding: 10px;">
+                <div>
+                    <h1>Register Form</h1>
+                </div>
+                <hr>
+                <div style="display: flex; flex-direction: column;">
+                    <form action="" id="form">
+
+                        <div style="text-align: left; width: 100%; margin-bottom: 10px;">
+                            <label style="display: block;" for="name">Full Name</label>
+                            <input style="width: 100%; padding: 10px; box-sizing: border-box;" type="text" name="" id="name">
+                            <div class="err-name">
+                                Nhập đầy đủ tên
+                            </div>
+                        </div>
+                        <div style="text-align: left; margin-bottom: 10px;">
+                            <label style="display: block;" for="email">Email</label>
+                            <input style="width: 100%; padding: 10px; box-sizing: border-box;" type="text" id="email">
+                            <div class="err-email">
+                                Nhập đúng email
+                            </div>
+                        </div>
+                        <div style="text-align: left; margin-bottom: 10px;">
+                            <label style="display: block;" for="phone">Phone Number</label>
+                            <input style="width: 100%; padding: 10px; box-sizing: border-box;" type="number" id="phone">
+                            <div class="err-phone">
+                                Nhập đầy đủ số điện thoại
+                            </div>
+                        </div>
+                        <div style="text-align: left; margin-bottom: 10px;">
+                            <label style="display: block;" for="">Course</label>
+                            <select style="width: 100%; padding: 10px; box-sizing: border-box;" name="" id="course">
+                                <option value="">English Fundamental</option>
+                                <option value="">English ++</option>
+                                <option value="">IELTS 5.5</option>
+                                <option value="">IELTS 6.5</option>
+                            </select>
+                            <div class="err-course">
+                                Chọn đúng khóa học
+                            </div>
+                        </div>
+                        <div style="text-align: left; margin-bottom: 25px;">
+                            <label style="display: block;" for="date">Time</label>
+                            <input style="width: 100%; padding: 10px; box-sizing: border-box;" type="date" id="date">
+                            <div class="err-date">
+                                VUi lòng nhập thời gian
+                            </div>
+                        </div>
+                        <button type="submit" style="padding: 10px;">Register</button>
+                    </form>
+                    <div class="successful" style="display: none; color: green;">
+                        Register Successful!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <script>
+        let courses = [{
+                name: "English Fundamental",
+                description: "Basic English for newbie",
+                price: 100,
+            }, {
+                name: "English ++",
+                description: "Next level English for newbie",
+                price: 200,
+            }, {
+                name: "IELTS 5.5",
+                description: "Basic English for newbie",
+                price: 500,
+            }, {
+                name: "IELTS 6.5",
+                description: "Basic English for newbie",
+                price: 800,
+            },
+
+        ]
+
+        const courseList = document.querySelector('.list-course')
+        let i = 0
+        let html = ''
+        while (i < courses.length) {
+            html += `<div>
+    <h2>Course: ${courses[i].name}</h2>
+    <p>Titke: ${courses[i].description}</p>
+    <p>Price:<strong> ${courses[i].price}$</strong></p>
+</div>
+    `
+            console.log(courses[i])
+            i++
+        }
+
+        courseList.innerHTML = html
+
+        const form = document.getElementById('form')
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault()
+
+            const name = document.getElementById('name').value.trim()
+            const email = document.getElementById('email').value.trim()
+            const phone = document.getElementById('phone').value.trim()
+            const course = document.getElementById('course').value
+            const date = document.getElementById('date').value
+
+            let isValisate = true
+
+            if (name == "") {
+                // console.log(name)
+                document.querySelector('.err-name').style.display = "block"
+                isValisate = false
+            } else {
+                document.querySelector('.err-name').style.display = "none"
+            }
+
+            console.log(phone)
+            if (phone.length < 10) {
+                document.querySelector('.err-phone').style.display = "block"
+                isValisate = false
+            } else {
+                document.querySelector('.err-phone').style.display = "none"
+            }
+
+            const validateEmail = /^[a-zA-Z0-9]+@[a-zA-Z0-9]+.[a-z]{2,}$/
+            if (!validateEmail.test(email)) {
+                document.querySelector('.err-email').style.display = "block"
+                isValisate = false
+
+            } else {
+                document.querySelector('.err-email').style.display = "none"
+            }
+            console.log(date)
+            if (date == "") {
+                document.querySelector('.err-date').style.display = "block"
+                isValisate = false
+            } else {
+                document.querySelector('.err-date').style.display = "none"
+            }
+
+
+            if (isValisate == true) {
+                document.querySelector('.successful').style.display = "block    "
+            }
+        })
+    </script>
+</body>
+
+</html>
